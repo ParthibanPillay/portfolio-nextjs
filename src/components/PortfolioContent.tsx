@@ -6,34 +6,31 @@ import SmallDescription from "./SmallDescription";
 import ContactButton from "./ContactButton";
 import SocialMediaTabs from "./SocialMediaTabs";
 import TechStack from "./TechStack";
+import QuoteText from "./QuoteText";
 
 export default function PortfolioContent() {
     return (
-        <div className="grid grid-cols-10 grid-rows-5 p-10 gap-3 m-0">
-            <div className="h-[550px] col-span-4 row-span-3 bg-[#1b1818] text-white rounded-3xl
-            flex items-center justify-center">
-                Fueled by Coffee,
-                Driven by design, Powered by Code
+        <div className="grid grid-cols-3 ml-10 mr-10 mb-10 gap-3">
+            {/* 1st column  */}
+            <div className="col-span-2 grid grid-rows-2 gap-3 border border-red-600">
+                {/* 2 rows grid */}
+                <div className="grid grid-cols-3 gap-3 border border-red-600">
+                    <div className="col-span-2">
+                        <QuoteText />
+                    </div>
+                    <div className="">
+                        <ProfilePic />
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                    <SmallDescription />
+                    <ContactButton />
+                </div>
             </div>
-            <div className="col-span-3 row-span-2">
-                <Image
-                    src="/cat_pfp.jpg"
-                    alt="profile pic"
-                    width={500}
-                    height={600}
-                    className="rounded-3xl"
-                />
-            </div>
-            <div className="col-span-3 row-span-4 h-[790px] rounded-3xl">
+
+            {/* 2nd column  */}
+            <div className="grid gap-3">
                 <TechStack />
-            </div>
-            <div className="flex items-center justify-center col-start-auto text-start col-span-4 row-span-2 bg-[#1b1818] text-white rounded-3xl pl-2 pt-60">
-                <SmallDescription />
-            </div>
-            <div className="col-start-5 col-span-3 row-span-2 bg-[#FE866B] flex items-center justify-center rounded-3xl">
-                <ContactButton />
-            </div>
-            <div className="col-start-8 col-span-3 row-start-5 row-span-2 bg-[#1b1818] h-[150px] rounded-3xl flex items-center justify-center">
                 <SocialMediaTabs />
             </div>
         </div>

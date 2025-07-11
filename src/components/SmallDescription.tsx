@@ -1,7 +1,20 @@
-export default function() {
+import Image from "next/image"
+
+export default function SmallDescription() {
     return (
-        <div>
-            <h1>I{"'"}m a passionate and curious developer with a strong interest in building practical and creative solutions through code. I enjoy exploring new technologies, learning continuously, and working on projects that solve real-world problems. With a solid foundation in computer science and hands-on experience in full-stack development, I{"'"}m always eager to contribute, collaborate, and grow in the tech world.</h1>
+        <div className="bg-[#1b1818] text-white rounded-3xl">
+            <div className="grid mt-5 ml-5 gap-30">
+                <Image
+                    src="/star_logo.png"
+                    alt="star logo"
+                    height={100}
+                    width={100}
+                    className="mt-5"
+                />
+                <h1 
+                className="text-2xl font-extalight"
+                >I{"'"}m a passionate and curious developer with a strong interest in building practical and creative solutions through code. I enjoy exploring new technologies, learning continuously, and working on projects that solve real-world problems.</h1>
+            </div>
         </div>
-    )
-}
+    );
+};
