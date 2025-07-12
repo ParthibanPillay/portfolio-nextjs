@@ -9,7 +9,7 @@ export default function SmallDescription() {
                     alt="star logo"
                     height={100}
                     width={100}
-                    className="mt-5"
+                    className="mt-7"
                 />
                 <h1 
                 className="text-2xl font-extalight"
