@@ -18,8 +18,7 @@ export default function Navbar() {
         }
 
         // Create SplitText instance
-        let split = SplitText.create("#logo", { type: "words,chars" });
-        console.log("SplitText result:", split, "Chars:", split.chars);
+        const split = SplitText.create("#logo", { type: "words,chars" });
 
         // Check if split.chars exists and has elements
         if (split.chars && split.chars.length > 0) {
