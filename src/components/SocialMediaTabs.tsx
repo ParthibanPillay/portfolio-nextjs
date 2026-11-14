@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function SocialMediaTabs() {
     return (
-        <div>
-            <div className="flex items-center justify-center text-4xl bg-[#1b1818] font-extralight gap-x-10 text-white py-15 rounded-3xl">
+        <div className="h-full">
+            <div className="h-full flex items-center justify-center text-2xl glass bg-white/[0.04] border border-white/10 font-extralight gap-x-10 text-[#F8F9FA] rounded-3xl">
                 <div>
                     <Link href="/projects">Github</Link>
                 </div>

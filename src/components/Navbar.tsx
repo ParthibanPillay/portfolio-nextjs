@@ -25,6 +25,7 @@ export default function Navbar() {
         if (split.chars && split.chars.length > 0) {
             gsap.from(split.chars, {
                 duration: 0.4,
+                delay: 1.8, // after the photo
                 y: 100,
                 autoAlpha: 0,
                 stagger: 0.05,
@@ -42,6 +43,7 @@ export default function Navbar() {
 
         gsap.from(navTabs, {
             duration: 0.5,
+            delay: 1.8,
             y: 100,
             autoAlpha: 0,
             stagger: 0.1, // Slightly longer stagger for sequential effect
@@ -49,18 +51,18 @@ export default function Navbar() {
     }, []); // Empty dependency array to run once on mount
 
     return (
-        <div className="flex items-center justify-between p-10 border m-10 bg-[#1b1818] text-white rounded-3xl">
+        <div className="flex size-full items-center justify-between px-10 glass bg-white/[0.04] text-[#F8F9FA] border border-white/10 rounded-3xl">
             <div id="logo" className="text-4xl font-light">
                 PARTHIBAN <span className="text-4xl font-bold">PILLAY</span>
             </div>
             <div className="flex items-center justify-center text-4xl font-extralight gap-x-10">
-                <div id="nav-tab" className="hover:text-[#FE866B] transition-colors duration-300">
+                <div id="nav-tab" className="hover:text-[#0D99FF] transition-colors duration-300">
                     <Link href="/projects">projects</Link>
                 </div>
-                <div id="nav-tab" className="hover:text-[#FE866B] transition-colors duration-300">
+                <div id="nav-tab" className="hover:text-[#0D99FF] transition-colors duration-300">
                     <Link href="/about">about</Link>
                 </div>
-                <div id="nav-tab" className="hover:text-[#FE866B] transition-colors duration-300">
+                <div id="nav-tab" className="hover:text-[#0D99FF] transition-colors duration-300">
                     <Link href="/contact">contact</Link>
                 </div>
             </div>
