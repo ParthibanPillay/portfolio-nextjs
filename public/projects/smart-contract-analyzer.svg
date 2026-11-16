@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="ui-monospace,Menlo,monospace" font-size="16"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16181d"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><rect x="40" y="36" width="720" height="378" rx="14" fill="#0b0c0e" stroke="#ffffff22"/><text x="64" y="76" font-size="18" fill="#F8F9FA" font-family="sans-serif" font-weight="700">Smart Contract Analyzer</text>
+<rect x="64" y="96" width="330" height="290" rx="10" fill="#ffffff08" stroke="#ffffff18"/>
+<text x="80" y="124" fill="#ffffff66" font-size="13">Vault.sol</text>
+<text x="80" y="152" fill="#c586c0" font-size="13">function <tspan fill="#F8F9FA">withdraw</tspan>() {</text>
+<rect x="72" y="164" width="314" height="24" fill="#ff5f5733"/><text x="92" y="181" fill="#F8F9FA" font-size="13">msg.sender.call{value: bal}("");</text>
+<text x="92" y="209" fill="#F8F9FA" font-size="13">balances[msg.sender] = 0;</text><text x="80" y="237" fill="#F8F9FA" font-size="13">}</text>
+<rect x="414" y="96" width="322" height="290" rx="10" fill="#ffffff08" stroke="#ffffff18"/>
+<text x="430" y="124" fill="#ffffff66" font-size="13">Findings</text>
+<rect x="430" y="140" width="290" height="62" rx="8" fill="#ff5f5722" stroke="#ff5f5766"/><text x="444" y="166" fill="#ff8f87" font-size="14">HIGH · Reentrancy</text><text x="444" y="188" fill="#ffffff88" font-size="12">external call before state update</text>
+<rect x="430" y="214" width="290" height="62" rx="8" fill="#0D99FF18" stroke="#0D99FF55"/><text x="444" y="240" fill="#0D99FF" font-size="14">INFO · AST parsed</text><text x="444" y="262" fill="#ffffff88" font-size="12">solc 0.4.24 · 1 contract</text></svg>

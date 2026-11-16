@@ -9,7 +9,13 @@ export default function QuoteText() {
     const floral = useRef<HTMLDivElement>(null);
 
     useGSAP(() => {
-        gsap.to(floral.current, { rotation: 360, duration: 12, ease: "none", repeat: -1 });
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+            // slow, eased rotation driven by pointer x
+            const spin = gsap.quickTo(floral.current, "rotation", { duration: 2, ease: "power3.out" });
+            const move = (e: PointerEvent) => spin((e.clientX / window.innerWidth) * 360);
+            window.addEventListener("pointermove", move);
+            return () => window.removeEventListener("pointermove", move);
+        });
     });
 
     return (

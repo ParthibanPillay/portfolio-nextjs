@@ -7,7 +7,7 @@ export default function ProfilePic() {
             alt="profile pic"
             height={100}
             width={400}
-            className="pfp rounded-3xl w-full object-cover"
+            className="pfp invisible rounded-3xl w-full object-cover"
             />
     );
 };

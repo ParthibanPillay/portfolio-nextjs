@@ -156,12 +156,54 @@
 }
 /* liquid glass */
 .glass {
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background-image: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.02) 40%, rgb(255 255 255 / 0.06));
+  position: relative;
+  backdrop-filter: blur(22px) saturate(130%) brightness(1.02);
+  -webkit-backdrop-filter: blur(22px) saturate(130%) brightness(1.02);
+  background-image:
+    radial-gradient(120% 90% at 12% 0%, rgb(255 255 255 / 0.14), transparent 55%),
+    linear-gradient(150deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02) 50%, rgb(255 255 255 / 0.05));
   box-shadow:
-    inset 0 1px 1px rgb(255 255 255 / 0.4),
-    inset 0 -1px 1px rgb(255 255 255 / 0.1),
-    inset 0 0 24px rgb(255 255 255 / 0.05),
-    0 8px 32px rgb(0 0 0 / 0.3);
+    inset 0 1px 0 rgb(255 224 160 / 0.36),
+    inset 0 -1px 0 rgb(233 201 143 / 0.05),
+    0 30px 70px -30px rgb(0 0 0 / 0.75);
 }
+/* rim light: 1px gradient border cut out with a mask */
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgb(255 224 160 / 0.6), rgb(233 201 143 / 0.06) 32%, rgb(233 201 143 / 0.06) 62%, rgb(13 153 255 / 0.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* cursor-following specular (--mx/--my set in PortfolioContent) */
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.14), transparent 62%);
+}
+.glass:hover::after { opacity: 1; }
+
+/* card hover: lift + glow */
+[data-card] > .glass { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+[data-card] > .glass:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 224 160 / 0.36),
+    inset 0 -1px 0 rgb(233 201 143 / 0.05),
+    0 30px 70px -30px rgb(0 0 0 / 0.75),
+    0 0 28px rgb(13 153 255 / 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

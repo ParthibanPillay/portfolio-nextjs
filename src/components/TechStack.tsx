@@ -29,8 +29,16 @@ export default function TechStack() {
 
     useGSAP(() => {
         // each column is its list twice; sliding by half loops seamlessly
-        gsap.utils.toArray<HTMLElement>(".track").forEach((el, i) =>
-            gsap.fromTo(el, { yPercent: i ? -50 : 0 }, { yPercent: i ? 0 : -50, duration: 6 * columns[i].length, ease: "none", repeat: -1, force3D: true }));
+        gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+            const tweens = gsap.utils.toArray<HTMLElement>(".track").map((el, i) =>
+                gsap.fromTo(el, { yPercent: i ? -50 : 0 }, { yPercent: i ? 0 : -50, duration: 6 * columns[i].length, ease: "none", repeat: -1, force3D: true }));
+            const slow = (t: number) => tweens.forEach((tw) => gsap.to(tw, { timeScale: t, duration: 0.5, overwrite: true }));
+            const el = root.current!;
+            const over = () => slow(0.2), out = () => slow(1);
+            el.addEventListener("pointerenter", over);
+            el.addEventListener("pointerleave", out);
+            return () => { el.removeEventListener("pointerenter", over); el.removeEventListener("pointerleave", out); };
+        });
     }, { scope: root });
 
     return (
@@ -38,7 +46,7 @@ export default function TechStack() {
             <p className="ml-3 text-3xl">Tech Stack</p>
             <div className="mt-4 flex-1 min-h-0 grid grid-cols-2 gap-3">
                 {columns.map((col, c) => (
-                    <div key={c} className="relative overflow-hidden">
+                    <div key={c} className="relative overflow-hidden [mask-image:linear-gradient(transparent,#000_12%,#000_88%,transparent)]">
                         {/* track holds the list twice; each item is 1/3 of the column */}
                         <div className="track flex flex-col" style={{ height: `${(col.length * 2 * 100) / 3}%` }}>
                             {[...col, ...col].map(({ name, Icon, color }, i) => (

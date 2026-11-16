@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import PortfolioContent from "@/components/PortfolioContent";
+import ProjectsContent from "@/components/ProjectsContent";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
         <div className="col-span-full row-span-1"><Navbar /></div>
         <PortfolioContent />
       </div>
+      <ProjectsContent />
     </>
   );
 }
