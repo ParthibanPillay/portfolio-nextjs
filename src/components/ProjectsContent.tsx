@@ -4,7 +4,6 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GoArrowUpRight } from "react-icons/go";
 
 // image: drop a screenshot in public/projects/ and set e.g. "/projects/ttype.png"; website: live URL
@@ -37,10 +36,9 @@ const projects: { name: string; blurb: string; tags: string[]; href: string; ima
         blurb: "A Slack-style workspace chat on a Convex backend: authenticated channels, rich-text messages, emoji and LiveKit calls.",
         tags: ["Next.js", "TypeScript", "Convex"],
         href: "https://github.com/ParthibanPillay/collabify-slack",
+        website: "https://collabify-sepia.vercel.app/",
     },
 ];
-
-gsap.registerPlugin(ScrollTrigger);
 
 const SPIN = 1.2; // seconds the floral spins before the cards glide in
 
@@ -59,8 +57,8 @@ export default function ProjectsContent() {
                 gsap.set(cards, { autoAlpha: 1 });
                 return;
             }
-            // plays once, when the section scrolls into view
-            const tl = gsap.timeline({ scrollTrigger: { trigger: "[data-anchor]", start: "center 85%", once: true } })
+            // plays on every visit to the page
+            const tl = gsap.timeline()
                 // pop in and spin in one tween (ease-out makes the pop fast), then shrink away with a last half turn
                 .fromTo(floral, { scale: 0, rotation: 0, autoAlpha: 0 }, { scale: 1.2, rotation: 720, autoAlpha: 1, duration: SPIN, ease: "power2.out" })
                 .addLabel("out", SPIN)
@@ -77,34 +75,37 @@ export default function ProjectsContent() {
     }, { scope: root });
 
     return (
-        <section ref={root} id="projects" className="relative min-h-dvh text-[#F8F9FA]">
-            <div data-anchor className="pointer-events-none absolute left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ top: "50dvh" }}>
+        <section ref={root} className="w-full max-w-7xl text-[#F8F9FA]">
+            <h1 className="sr-only">Projects</h1>
+            <div aria-hidden className="pointer-events-none fixed inset-0 grid place-items-center">
                 <div data-floral className="invisible size-55 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: "url(/floral_1.png)" }} />
+                <div data-cava className="invisible absolute top-[calc(50%+180px)] h-1 w-56 overflow-hidden rounded-full bg-white/15">
+                    <div data-fill className="h-full origin-left rounded-full bg-[#0D99FF]" />
+                </div>
             </div>
-            <div data-cava aria-hidden className="invisible pointer-events-none absolute left-1/2 h-1 w-56 -translate-x-1/2 overflow-hidden rounded-full bg-white/15" style={{ top: "calc(50dvh + 180px)" }}>
-                <div data-fill className="h-full origin-left rounded-full bg-[#0D99FF]" />
-            </div>
-            <div className="mx-auto grid min-h-dvh max-w-5xl grid-cols-2 content-center gap-6 p-6 max-md:grid-cols-1">
+            <div className="grid gap-4 lg:grid-cols-2 bento:gap-[clamp(1rem,2.5vh,1.5rem)]">
                 {projects.map((p) => (
                     <div key={p.name} data-pcard className="invisible">
-                        <div className="glass flex h-full flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                            <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-black/40">
+                        <div className="glass flex h-full flex-col gap-4 rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6 bento:gap-[clamp(1rem,2.5vh,1.5rem)] bento:p-[clamp(1rem,2.5vh,1.75rem)]">
+                            <div className="relative aspect-video shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-black/40 sm:w-2/5">
                                 {p.image ? (
                                     <Image src={p.image} alt={`${p.name} preview`} fill className="object-cover" />
                                 ) : (
                                     <span className="absolute inset-0 grid place-items-center font-mono text-sm text-white/40">{p.name}</span>
                                 )}
                             </div>
-                            <h3 className="text-3xl font-bold tracking-tight">{p.name}</h3>
-                            <p className="font-extralight text-white/70">{p.blurb}</p>
-                            <ul className="flex flex-wrap gap-2">
-                                {p.tags.map((t) => (
-                                    <li key={t} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-sm">{t}</li>
-                                ))}
-                            </ul>
-                            <div className="mt-auto flex gap-5 text-[#0D99FF]">
-                                {p.website && <a href={p.website} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline">Website <GoArrowUpRight /></a>}
-                                <a href={p.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline">Source <GoArrowUpRight /></a>
+                            <div className="flex min-w-0 flex-col gap-3 bento:gap-[clamp(0.5rem,1.4vh,0.875rem)]">
+                                <h2 className="text-2xl font-bold tracking-tight wrap-break-word bento:text-[clamp(1.125rem,2.8vh,1.75rem)]">{p.name}</h2>
+                                <p className="font-extralight text-white/70 bento:text-[clamp(0.8125rem,1.8vh,1rem)] bento:leading-normal">{p.blurb}</p>
+                                <ul className="flex flex-wrap gap-2">
+                                    {p.tags.map((t) => (
+                                        <li key={t} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-sm bento:py-0.5 bento:text-[clamp(0.75rem,1.6vh,0.875rem)]">{t}</li>
+                                    ))}
+                                </ul>
+                                <div className="flex gap-5 text-[#0D99FF] bento:text-[clamp(0.8125rem,1.8vh,1rem)]">
+                                    {p.website && <a href={p.website} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline">Website <GoArrowUpRight /></a>}
+                                    <a href={p.href} target="_blank" rel="noopener" className="inline-flex items-center gap-1 hover:underline">Source <GoArrowUpRight /></a>
+                                </div>
                             </div>
                         </div>
                     </div>

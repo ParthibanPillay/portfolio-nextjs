@@ -46,7 +46,7 @@ export default function PortfolioContent() {
                 gsap.timeline({ onComplete: () => { introPlayed = true; } })
                     // pop up in the center, then slide into its slot
                     .fromTo(pic, { x: dx, y: dy, scale: 0.4, autoAlpha: 0 },
-                        { scale: 1.6, autoAlpha: 1, duration: 0.8, ease: "back.out(1.7)" })
+                        { scale: Math.min(1.6, (window.innerWidth * 0.9) / r.width), autoAlpha: 1, duration: 0.8, ease: "back.out(1.7)" })
                     .addLabel("slide", "+=0.4")
                     .to(pic, { x: 0, y: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, "slide")
                     .from(cards, { y: 60, scale: 0.95, autoAlpha: 0, duration: 0.7, ease: "power3.out", stagger: 0.12 }, "slide+=0.6")
@@ -73,13 +73,13 @@ export default function PortfolioContent() {
     }, { scope: root });
 
     return (
-        <div ref={root} className="col-span-full row-span-9 grid grid-cols-subgrid grid-rows-subgrid gap-4 *:min-h-0 *:*:h-full! max-lg:grid-rows-none max-lg:*:row-span-1 max-lg:*:row-auto">
-            <div data-card className="col-span-5 row-span-5 max-lg:col-span-8 max-lg:min-h-80 max-md:col-span-full"><QuoteText /></div>
-            <div className="col-span-3 row-span-5 max-lg:col-span-4 max-lg:min-h-80 max-md:col-span-full"><ProfilePic /></div>
-            <div data-card className="col-span-4 col-start-9 row-span-8 row-start-1 max-lg:col-span-full max-lg:col-start-auto max-lg:min-h-120"><TechStack /></div>
-            <div data-card className="col-span-4 row-span-4 max-lg:col-span-6 max-lg:min-h-80 max-md:col-span-full"><SmallDescription /></div>
-            <div data-card className="col-span-4 row-span-4 max-lg:col-span-6 max-lg:min-h-80 max-md:col-span-full"><ContactButton /></div>
-            <div data-card className="col-span-4 col-start-9 row-start-9 *:py-0! max-lg:col-span-full max-lg:col-start-auto max-lg:min-h-20"><SocialMediaTabs /></div>
+        <div ref={root} className="col-span-full grid grid-cols-subgrid gap-4 *:*:h-full! bento:row-span-9 bento:grid-rows-subgrid bento:*:min-h-0">
+            <div data-card className="col-span-full min-h-80 md:col-span-8 bento:col-span-5 bento:row-span-5"><QuoteText /></div>
+            <div className="col-span-full h-80 md:col-span-4 bento:col-span-3 bento:row-span-5 bento:h-auto"><ProfilePic /></div>
+            <div data-card className="col-span-full h-120 bento:col-span-4 bento:col-start-9 bento:row-span-8 bento:row-start-1 bento:h-auto"><TechStack /></div>
+            <div data-card className="col-span-full min-h-72 md:col-span-6 bento:col-span-4 bento:row-span-4"><SmallDescription /></div>
+            <div data-card className="col-span-full min-h-56 md:col-span-6 bento:col-span-4 bento:row-span-4"><ContactButton /></div>
+            <div data-card className="col-span-full min-h-20 *:py-0! bento:col-span-4 bento:col-start-9 bento:row-start-9"><SocialMediaTabs /></div>
         </div>
     )
 }
