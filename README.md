@@ -16,8 +16,7 @@ Welcome to my personal portfolio! Built with modern technologies and a strong fo
 Inspired by the **Beno Grid** layout — minimal, modern, and aesthetically aligned with a clean grid system. Every section is thoughtfully arranged to create a smooth and organized browsing experience.
 
 ## 🌐 Live Preview
-
-> Coming soon / [Add your deployment link here](https://your-portfolio-link.com)
+https://parth-portfolio-five-kappa.vercel.app/
 
 ## 🛠️ Features
 
