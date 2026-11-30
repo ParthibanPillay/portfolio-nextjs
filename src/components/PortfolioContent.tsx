@@ -10,6 +10,7 @@ import ContactButton from "./ContactButton";
 import SocialMediaTabs from "./SocialMediaTabs";
 import TechStack from "./TechStack";
 import QuoteText from "./QuoteText";
+import { cursorGlow } from "@/lib/cursorGlow";
 
 gsap.registerPlugin(SplitText);
 
@@ -55,27 +56,14 @@ export default function PortfolioContent() {
                     .from(tabs, { y: -100, autoAlpha: 0, duration: 0.5, stagger: 0.1 }, "slide+=0.6");
             }
 
-            // card glow follows the cursor
-            const off = cards.map((card) => {
-                const el = card.firstElementChild as HTMLElement;
-                const mx = gsap.quickTo(el, "--mx", { duration: 0.3, unit: "px" });
-                const my = gsap.quickTo(el, "--my", { duration: 0.3, unit: "px" });
-                const move = (e: PointerEvent) => {
-                    const b = el.getBoundingClientRect();
-                    mx(e.clientX - b.left);
-                    my(e.clientY - b.top);
-                };
-                el.addEventListener("pointermove", move);
-                return () => el.removeEventListener("pointermove", move);
-            });
-            return () => off.forEach((f) => f());
+            return cursorGlow(cards);
         });
     }, { scope: root });
 
     return (
         <div ref={root} className="col-span-full grid grid-cols-subgrid gap-4 *:*:h-full! bento:row-span-9 bento:grid-rows-subgrid bento:*:min-h-0">
             <div data-card className="col-span-full min-h-80 md:col-span-8 bento:col-span-5 bento:row-span-5"><QuoteText /></div>
-            <div className="col-span-full h-80 md:col-span-4 bento:col-span-3 bento:row-span-5 bento:h-auto"><ProfilePic /></div>
+            <div className="order-first col-span-full aspect-square md:order-none md:aspect-auto md:h-80 md:col-span-4 bento:col-span-3 bento:row-span-5 bento:h-auto"><ProfilePic /></div>
             <div data-card className="col-span-full h-120 bento:col-span-4 bento:col-start-9 bento:row-span-8 bento:row-start-1 bento:h-auto"><TechStack /></div>
             <div data-card className="col-span-full min-h-72 md:col-span-6 bento:col-span-4 bento:row-span-4"><SmallDescription /></div>
             <div data-card className="col-span-full min-h-56 md:col-span-6 bento:col-span-4 bento:row-span-4"><ContactButton /></div>

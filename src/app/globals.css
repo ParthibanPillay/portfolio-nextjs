@@ -182,7 +182,7 @@
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
-/* cursor-following specular (--mx/--my set in PortfolioContent) */
+/* cursor-following specular (--mx/--my set by lib/cursorGlow) */
 .glass::after {
   content: "";
   position: absolute;
